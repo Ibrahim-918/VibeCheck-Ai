@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeCheck AI</title>
+    <style>
+      /* ── Reset & Base ──────────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 320px;
+        min-height: 200px;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #0f0c1a;
+        color: #e2d9f3;
+        overflow: hidden;
+      }
+
+      /* ── Animated gradient header ─────────────────────────────────────── */
+      .header {
+        padding: 20px 22px 16px;
+        background: linear-gradient(
+          135deg,
+          #7c3aed 0%,
+          #4f46e5 50%,
+          #0ea5e9 100%
+        );
+        background-size: 200% 200%;
+        animation: gradientShift 4s ease infinite;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .logo {
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .header-text h1 {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        color: #fff;
+      }
+
+      .header-text p {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 2px;
+      }
+
+      /* ── Body content ─────────────────────────────────────────────────── */
+      .content {
+        padding: 16px 22px 20px;
+      }
+
+      /* Status pill */
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        margin-bottom: 16px;
+      }
+
+      .status-pill.active {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #34d399;
+      }
+
+      .status-pill.inactive {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: #f87171;
+      }
+
+      /* Pulse dot */
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .dot.pulse {
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.75);
+        }
+      }
+
+      /* Info card */
+      .card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      .card-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+      }
+
+      .card-row + .card-row {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .card-label {
+        color: rgba(226, 217, 243, 0.55);
+      }
+
+      .card-value {
+        font-weight: 600;
+        color: #e2d9f3;
+      }
+
+      .card-value.highlight {
+        color: #a78bfa;
+      }
+
+      /* Phase badge */
+      .phase-badge {
+        display: inline-block;
+        background: linear-gradient(90deg, #7c3aed, #4f46e5);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+
+      /* Footer note */
+      .footer-note {
+        font-size: 10px;
+        color: rgba(226, 217, 243, 0.35);
+        text-align: center;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <span class="logo">🎯</span>
+      <div class="header-text">
+        <h1>VibeCheck AI</h1>
+        <p>Real-time Meet Sentiment Dashboard</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Dynamic status pill (filled by popup.js) -->
+      <div id="statusPill" class="status-pill inactive">
+        <span class="dot"></span>
+        <span id="statusText">Checking…</span>
+      </div>
+
+      <!-- Stats card -->
+      <div class="card">
+        <div class="card-row">
+          <span class="card-label">Messages captured</span>
+          <span class="card-value highlight" id="msgCount">—</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Last message</span>
+          <span class="card-value" id="lastSender">—</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Build phase</span>
+          <span class="phase-badge">Phase 1</span>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        Open the Chat panel in Meet for the observer to activate.
+      </p>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

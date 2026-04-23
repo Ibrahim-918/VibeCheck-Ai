@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeCheck AI – Settings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0d0b18;
+      color: #e2d9f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: #13101f;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+    }
+
+    /* ── Header ── */
+    .header {
+      padding: 28px 32px 22px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5 55%, #0ea5e9);
+      background-size: 200% 200%;
+      animation: gradShift 5s ease infinite;
+    }
+    @keyframes gradShift {
+      0%,100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    .header-row { display: flex; align-items: center; gap: 12px; margin-bottom: 5px; }
+    .logo { font-size: 26px; }
+    .header h1 { font-size: 19px; font-weight: 700; color: #fff; }
+    .header p  { font-size: 12px; color: rgba(255,255,255,0.68); margin-left: 38px; }
+
+    /* ── Active Provider Banner ── */
+    .provider-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 32px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px;
+    }
+    .provider-label { color: rgba(226,217,243,0.45); }
+    .provider-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .provider-chip.groq    { background: rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); color:#34d399; }
+    .provider-chip.gemini  { background: rgba(14,165,233,0.14); border:1px solid rgba(14,165,233,0.4); color:#38bdf8; }
+    .provider-chip.none    { background: rgba(239,68,68,0.10);  border:1px solid rgba(239,68,68,0.35); color:#f87171; }
+    .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+
+    /* ── Body ── */
+    .body { padding: 28px 32px 32px; }
+
+    .section-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.9px;
+      text-transform: uppercase; color: rgba(226,217,243,0.38); margin-bottom: 10px;
+    }
+
+    .provider-block {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.02);
+      margin-bottom: 14px;
+    }
+    .provider-block.groq-block   { border-left: 3px solid #10b981; }
+    .provider-block.gemini-block { border-left: 3px solid #0ea5e9; }
+
+    .provider-head {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    }
+    .provider-icon { font-size: 18px; }
+    .provider-name { font-size: 13px; font-weight: 700; }
+    .provider-tag  {
+      margin-left: auto; font-size: 9px; font-weight: 700; letter-spacing: 0.6px;
+      padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+    }
+    .tag-primary { background: rgba(16,185,129,0.18); color: #34d399; }
+    .tag-backup  { background: rgba(14,165,233,0.18); color: #38bdf8; }
+
+    /* Input */
+    .input-group { position: relative; }
+    .input-group input {
+      width: 100%; padding: 11px 44px 11px 14px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px; color: #e2d9f3; font-size: 13px;
+      font-family: 'Courier New', monospace; letter-spacing: 0.4px;
+      outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .input-group input::placeholder { color: rgba(226,217,243,0.22); }
+    .input-group input:focus { border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,.15); }
+    .toggle-vis {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: rgba(226,217,243,0.35); font-size: 15px; padding: 4px;
+      transition: color .2s;
+    }
+    .toggle-vis:hover { color: #a78bfa; }
+
+    .hint {
+      font-size: 10.5px; color: rgba(226,217,243,0.28); margin-top: 7px; line-height: 1.5;
+    }
+    .hint a { color: #7c3aed; text-decoration: none; }
+    .hint a:hover { text-decoration: underline; }
+
+    hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 20px 0; }
+
+    /* Batch config */
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .config-item label { display: block; font-size: 10.5px; color: rgba(226,217,243,0.42); margin-bottom: 6px; font-weight: 500; }
+    .config-item input[type="number"] {
+      width: 100%; padding: 10px 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px; color: #e2d9f3; font-size: 14px; font-family: inherit;
+      outline: none; transition: border-color .2s;
+    }
+    .config-item input[type="number"]:focus { border-color: #7c3aed; }
+
+    /* Save button */
+    .btn-save {
+      width: 100%; padding: 13px; background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      border: none; border-radius: 12px; color: #fff; font-size: 14px; font-weight: 600;
+      font-family: inherit; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(124,58,237,.35);
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-save:hover { opacity:.9; transform: translateY(-1px); box-shadow: 0 6px 28px rgba(124,58,237,.45); }
+    .btn-save:active { transform: translateY(0); }
+
+    /* Toast */
+    .toast {
+      display: flex; align-items: center; gap: 8px; margin-top: 14px;
+      padding: 10px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 500;
+      opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); color: #34d399; }
+    .toast.error   { background: rgba(239,68,68,.10);  border: 1px solid rgba(239,68,68,.3);  color: #f87171; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-row">
+      <span class="logo">🎯</span>
+      <h1>VibeCheck AI – Settings</h1>
+    </div>
+    <p>Dual-provider AI failover: Groq → Gemini</p>
+  </div>
+
+  <!-- Active Provider Status -->
+  <div class="provider-status">
+    <span class="provider-label">Active provider:</span>
+    <span class="provider-chip none" id="providerChip">
+      <span class="dot"></span>
+      <span id="providerName">No keys saved</span>
+    </span>
+    <span style="margin-left:auto; font-size:10px; color:rgba(226,217,243,0.3)" id="failoverNote"></span>
+  </div>
+
+  <div class="body">
+
+    <!-- ── Groq (Primary) ── -->
+    <p class="section-label">AI Providers</p>
+
+    <div class="provider-block groq-block">
+      <div class="provider-head">
+        <span class="provider-icon">⚡</span>
+        <span class="provider-name">Groq</span>
+        <span class="provider-tag tag-primary">Primary</span>
+      </div>
+      <div class="input-group">
+        <input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off" spellcheck="false" />
+        <button class="toggle-vis" data-target="groqKey" title="Show/hide">👁</button>
+      </div>
+      <p class="hint">
+        Free key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com</a>.
+        Model: <code>llama-3.1-8b-instant</code>
+      </p>
+    </div>
+
+    <!-- ── Gemini (Backup) ── -->
+    <div class="provider-block gemini-block">
+      <div class="provider-head">
+        <span class="provider-icon">✨</span>
+        <span class="provider-name">Gemini</span>
+        <span class="provider-tag tag-backup">Backup</span>
+      </div>
+      <div class="input-group">
+        <input type="password" id="geminiKey" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+        <button class="toggle-vis" data-target="geminiKey" title="Show/hide">👁</button>
+      </div>
+      <p class="hint">
+        Free key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a>.
+        Model: <code>gemini-2.0-flash</code>
+      </p>
+    </div>
+
+    <hr />
+
+    <!-- ── Batch Config ── -->
+    <p class="section-label">Analysis Trigger</p>
+    <div class="config-grid">
+      <div class="config-item">
+        <label for="batchSize">Messages before analysis</label>
+        <input type="number" id="batchSize" min="1" max="100" value="10" />
+      </div>
+      <div class="config-item">
+        <label for="silenceTimeout">Silence timeout (seconds)</label>
+        <input type="number" id="silenceTimeout" min="5" max="600" value="60" />
+      </div>
+    </div>
+
+    <button class="btn-save" id="saveBtn">💾 Save Settings</button>
+    <div class="toast" id="toast"></div>
+
+  </div>
+</div>
+
+<script src="options.js"></script>
+</body>
+</html>
